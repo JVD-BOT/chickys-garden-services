@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chicky's Garden Services — Garden & Grounds Care</title>
+<meta name="description" content="Local garden and grounds care. Landscaping, weed clearance, gutter cleaning, mowing and edging. Tidy work, fair prices, turns up when he says he will.">
+<style>
+  :root {
+    --paper: #f3efe6;
+    --ink: #1f2a1e;
+    --moss: #3f5236;
+    --fern: #6b7d4a;
+    --clay: #b4622d;
+    --stone: #d8d2c2;
+    --line: #c7c0ad;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  h1, h2, h3 {
+    font-family: "Futura", "Century Gothic", "Trebuchet MS", sans-serif;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: inherit; }
+
+  /* ---- top bar ---- */
+  header.bar {
+    border-bottom: 1.5px solid var(--ink);
+    position: sticky; top: 0; z-index: 50;
+    background: var(--paper);
+  }
+  .bar-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    max-width: 1120px; margin: 0 auto;
+  }
+  .logo {
+    font-family: "Futura", "Century Gothic", sans-serif;
+    font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .logo .leaf { width: 16px; height: 16px; background: var(--moss); border-radius: 0 50% 50% 50%; transform: rotate(45deg); display: inline-block; }
+  nav.links { display: flex; gap: 26px; font-family: "Futura","Century Gothic",sans-serif; font-size: 0.82rem; letter-spacing: 0.04em; }
+  nav.links a { text-decoration: none; padding-bottom: 2px; }
+  nav.links a:hover { box-shadow: inset 0 -2px var(--clay); }
+  .bar .call { font-family: "Futura","Century Gothic",sans-serif; font-size: 0.82rem; background: var(--ink); color: var(--paper); padding: 8px 15px; text-decoration: none; }
+
+  /* ---- hero ---- */
+  .hero { padding: 72px 0 64px; border-bottom: 1.5px solid var(--ink); }
+  .hero .kicker {
+    font-family: "Futura","Century Gothic",sans-serif; font-size: 0.8rem;
+    letter-spacing: 0.06em; color: var(--moss); margin-bottom: 22px;
+  }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); max-width: 14ch; }
+  .hero h1 .accent { color: var(--clay); }
+  .hero p.lede { font-size: 1.25rem; max-width: 46ch; margin-top: 26px; color: var(--moss); }
+  .hero .actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    font-family: "Futura","Century Gothic",sans-serif; font-size: 0.92rem;
+    text-decoration: none; padding: 13px 22px; display: inline-block;
+  }
+  .btn-fill { background: var(--moss); color: var(--paper); }
+  .btn-fill:hover { background: var(--ink); }
+  .btn-line { border: 1.5px solid var(--ink); }
+  .btn-line:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---- placeholder photo blocks ---- */
+  .ph {
+    background:
+      repeating-linear-gradient(45deg, transparent, transparent 11px, rgba(63,82,54,0.07) 11px, rgba(63,82,54,0.07) 12px),
+      var(--stone);
+    border: 1.5px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--moss); position: relative;
+    font-family: "Futura","Century Gothic",sans-serif; font-size: 0.78rem; letter-spacing: 0.04em;
+    text-align: center;
+  }
+  .ph span { background: var(--paper); padding: 5px 11px; border: 1px solid var(--line); }
+
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; margin-top: 54px; }
+  .hero-grid .ph.tall { min-height: 320px; }
+  img.ph { object-fit: cover; width: 100%; height: 100%; }
+  .hero-grid .stack img.ph { min-height: 149px; }
+  .gal img.ph { min-height: 230px; }
+  .hero-grid .stack { display: grid; grid-template-rows: 1fr 1fr; gap: 22px; }
+  .hero-grid .stack .ph { min-height: 149px; }
+
+  /* ---- services ---- */
+  .services { padding: 76px 0; border-bottom: 1.5px solid var(--ink); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 44px; flex-wrap: wrap; gap: 10px; }
+  .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); }
+  .sec-head .note { font-family:"Futura","Century Gothic",sans-serif; font-size: 0.82rem; color: var(--moss); letter-spacing: 0.03em; }
+
+  .svc-list { border-top: 1.5px solid var(--ink); }
+  .svc {
+    display: grid; grid-template-columns: 56px 1fr 1.3fr; gap: 24px;
+    padding: 28px 4px; border-bottom: 1px solid var(--line); align-items: start;
+  }
+  .svc .num { font-family:"Futura","Century Gothic",sans-serif; font-size: 0.95rem; color: var(--clay); padding-top: 4px; }
+  .svc h3 { font-size: 1.5rem; }
+  .svc .desc { color: var(--moss); }
+  .svc:hover { background: rgba(63,82,54,0.04); }
+
+  /* ---- band ---- */
+  .band { background: var(--moss); color: var(--paper); padding: 64px 0; }
+  .band .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .band h2 { font-size: clamp(1.7rem, 3.5vw, 2.6rem); max-width: 16ch; }
+  .band p { margin-top: 16px; opacity: 0.9; }
+  .band ul { list-style: none; font-family:"Futura","Century Gothic",sans-serif; font-size: 0.98rem; }
+  .band li { padding: 12px 0; border-bottom: 1px solid rgba(243,239,230,0.25); display: flex; gap: 12px; }
+  .band li::before { content: "—"; color: var(--clay); }
+
+  /* ---- work / gallery ---- */
+  .work { padding: 76px 0; border-bottom: 1.5px solid var(--ink); }
+  .gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .gal .ph { min-height: 230px; }
+  .gal .ph.wide { grid-column: span 2; }
+
+  /* ---- contact ---- */
+  .contact { padding: 80px 0; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+  .contact h2 { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 12ch; }
+  .contact .clay { color: var(--clay); }
+  .field { margin-bottom: 18px; }
+  .field label { font-family:"Futura","Century Gothic",sans-serif; font-size: 0.78rem; letter-spacing: 0.04em; display: block; margin-bottom: 6px; color: var(--moss); }
+  .field input, .field textarea {
+    width: 100%; padding: 12px 14px; border: 1.5px solid var(--ink); background: var(--paper);
+    font-family: inherit; font-size: 1rem; color: var(--ink);
+  }
+  .field textarea { resize: vertical; min-height: 110px; }
+  .contact .detail { font-family:"Futura","Century Gothic",sans-serif; font-size: 0.95rem; }
+  .contact .detail .row { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .contact .detail .row .k { color: var(--moss); display: block; font-size: 0.78rem; letter-spacing: 0.04em; margin-bottom: 3px; }
+
+  /* ---- footer ---- */
+  footer { border-top: 1.5px solid var(--ink); padding: 30px 0; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; font-family:"Futura","Century Gothic",sans-serif; font-size: 0.78rem; color: var(--moss); flex-wrap: wrap; gap: 10px; }
+
+  /* ---- responsive ---- */
+  @media (max-width: 820px) {
+    nav.links { display: none; }
+    .hero-grid, .band .wrap, .contact-grid { grid-template-columns: 1fr; }
+    .svc { grid-template-columns: 40px 1fr; }
+    .svc .desc { grid-column: 1 / -1; }
+    .gal { grid-template-columns: 1fr 1fr; }
+    .gal .ph.wide { grid-column: span 2; }
+  }
+  @media (max-width: 520px) {
+    .gal { grid-template-columns: 1fr; }
+    .gal .ph.wide { grid-column: span 1; }
+  }
+
+  :focus-visible { outline: 3px solid var(--clay); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <a href="#top" class="logo" style="text-decoration:none"><span class="leaf"></span> CHICKY'S GARDEN SERVICES</a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="call">Get a quote</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="kicker">Garden &amp; grounds care · [your area]</p>
+      <h1>Gardens kept <span class="accent">sharp.</span> Gutters kept clear.</h1>
+      <p class="lede">One bloke, the right kit, and a habit of turning up when he says he will. Landscaping, clearance, and the jobs most people would rather not climb a ladder for.</p>
+      <div class="actions">
+        <a href="#contact" class="btn btn-fill">Get a free quote</a>
+        <a href="#services" class="btn btn-line">See what he does</a>
+      </div>
+
+      <div class="hero-grid">
+        <img class="ph tall" src="images/hero-garden.png" alt="A tidy, well-kept back garden with a mown lawn and planted borders">
+        <div class="stack">
+          <img class="ph" src="images/mowing.png" alt="A lawn mower cutting stripes into green grass">
+          <img class="ph" src="images/gutters.png" alt="Cleaning leaves and debris out of a roof gutter">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What he does</h2>
+        <p class="note">Domestic gardens · small commercial grounds</p>
+      </div>
+      <div class="svc-list">
+        <div class="svc">
+          <div class="num">01</div>
+          <h3>Garden landscaping</h3>
+          <p class="desc">Reshaping beds, planting, tidying borders, and getting an overgrown plot back under control. From a one-off overhaul to ongoing upkeep.</p>
+        </div>
+        <div class="svc">
+          <div class="num">02</div>
+          <h3>Weed clearance</h3>
+          <p class="desc">Pulling, treating, and clearing weeds from paths, patios, gravel, and beds. The kind of reset that makes everything else look better.</p>
+        </div>
+        <div class="svc">
+          <div class="num">03</div>
+          <h3>Gutter &amp; roof clean-up</h3>
+          <p class="desc">Clearing blocked gutters and roof debris before it turns into a leak. Done safely, with the mess bagged and taken away.</p>
+        </div>
+        <div class="svc">
+          <div class="num">04</div>
+          <h3>Mowing &amp; edging</h3>
+          <p class="desc">Regular cuts, crisp edges, clippings removed. Lawns that look looked-after, not just mown.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <div>
+        <h2>No app, no faff. Just a tidy job done.</h2>
+        <p>Text or call, he comes and has a look, you get a price before any work starts. No surprises on the day.</p>
+      </div>
+      <ul>
+        <li>Free, no-obligation quote</li>
+        <li>Turns up on the agreed day</li>
+        <li>Clears up and takes the waste</li>
+        <li>One-off jobs or regular visits</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="work" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Recent work</h2>
+        <p class="note">Photos going up here soon</p>
+      </div>
+      <div class="gal">
+        <img class="ph wide" src="images/front-garden.png" alt="A landscaped front garden with neat planting and a clear path">
+        <img class="ph" src="images/patio.png" alt="A clean paved patio area surrounded by greenery">
+        <img class="ph" src="images/lawn-edges.png" alt="A freshly mown lawn with crisp edges beside a house">
+        <img class="ph wide" src="images/border-replant.png" alt="Newly planted flower borders in a garden bed">
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h2>Want a <span class="clay">quote?</span></h2>
+          <p style="margin-top:18px;color:var(--moss);max-width:36ch;">Tell him roughly what you need and he'll come back to you. No pushy follow-ups.</p>
+          <div class="detail" style="margin-top:30px;">
+            <div class="row"><span class="k">Phone</span>[phone number]</div>
+            <div class="row"><span class="k">Email</span>[email address]</div>
+            <div class="row"><span class="k">Area covered</span>[towns / radius]</div>
+          </div>
+        </div>
+        <form onsubmit="event.preventDefault(); this.reset(); document.getElementById('sent').style.display='block';">
+          <div class="field"><label for="n">Your name</label><input id="n" type="text" required></div>
+          <div class="field"><label for="p">Phone or email</label><input id="p" type="text" required></div>
+          <div class="field"><label for="m">What do you need doing?</label><textarea id="m" required></textarea></div>
+          <button type="submit" class="btn btn-fill" style="border:none;cursor:pointer;">Send it over</button>
+          <p id="sent" style="display:none;margin-top:14px;color:var(--moss);font-family:'Futura',sans-serif;font-size:0.85rem;">Cheers — message ready. (Wire this form up to email later.)</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Chicky's Garden Services</span>
+    <span>Mock template · built for review</span>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+
+</body>
+</html>
